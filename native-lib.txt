@@ -1,0 +1,124 @@
+-- PHOTON MOD MENU EXTENSION
+
+local PhotonMenu = {}
+
+PhotonMenu.Enabled = true
+
+PhotonMenu.Tabs = {
+    Cosmetics = {},
+    Fun = {},
+    Rig = {},
+    Room = {},
+    Movement = {}
+}
+
+-- =========================
+-- COSMETICS
+-- =========================
+
+PhotonMenu.Tabs.Cosmetics.Aura = function(plr)
+    print(plr.Name .. " enabled aura effect")
+    -- hook into your particle system here
+end
+
+PhotonMenu.Tabs.Cosmetics.Trail = function(plr, color)
+    print("Trail set to: " .. tostring(color))
+end
+
+PhotonMenu.Tabs.Cosmetics.Emote = function(plr, emoteName)
+    print(plr.Name .. " played emote: " .. emoteName)
+end
+
+PhotonMenu.Tabs.Cosmetics.NameTag = function(plr, text)
+    print("Nametag changed to: " .. text)
+end
+
+-- =========================
+-- FUN TAB
+-- =========================
+
+PhotonMenu.Tabs.Fun.Ride = function(plr, vehicle)
+    print(plr.Name .. " spawned ride: " .. vehicle)
+end
+
+PhotonMenu.Tabs.Fun.LoudMic = function(plr)
+    print(plr.Name .. " enabled mic distortion effect")
+end
+
+PhotonMenu.Tabs.Fun.GravityFlip = function(plr)
+    print("Gravity flipped for " .. plr.Name)
+end
+
+PhotonMenu.Tabs.Fun.SpeedArena = function()
+    print("Speed arena enabled (global event)")
+end
+
+-- =========================
+-- RIG SYSTEM
+-- =========================
+
+PhotonMenu.Tabs.Rig.Grab = function(plr, target)
+    print(plr.Name .. " grabbed " .. target.Name)
+end
+
+PhotonMenu.Tabs.Rig.Freeze = function(plr, target)
+    print(target.Name .. " frozen")
+end
+
+PhotonMenu.Tabs.Rig.Unfreeze = function(plr, target)
+    print(target.Name .. " unfrozen")
+end
+
+PhotonMenu.Tabs.Rig.FixRig = function(plr)
+    print(plr.Name .. " rig repaired/reset")
+end
+
+PhotonMenu.Tabs.Rig.Attach = function(plr, target)
+    print(plr.Name .. " attached to " .. target.Name)
+end
+
+-- =========================
+-- ROOM / HOST SYSTEM
+-- =========================
+
+PhotonMenu.Tabs.Room.SetMaster = function(plr)
+    print(plr.Name .. " is now MASTER")
+end
+
+PhotonMenu.Tabs.Room.LockRoom = function(plr)
+    print("Room locked by " .. plr.Name)
+end
+
+PhotonMenu.Tabs.Room.UnlockRoom = function(plr)
+    print("Room unlocked")
+end
+
+PhotonMenu.Tabs.Room.ChangeMap = function(plr, mapName)
+    print("Map changed to: " .. mapName)
+end
+
+-- =========================
+-- MOVEMENT (PHOTON CORE BOOSTS)
+-- =========================
+
+PhotonMenu.Tabs.Movement.Speed = function(plr, value)
+    print("Speed set to " .. value)
+end
+
+PhotonMenu.Tabs.Movement.Jump = function(plr, value)
+    print("Jump set to " .. value)
+end
+
+PhotonMenu.Tabs.Movement.Dash = function(plr)
+    print(plr.Name .. " used dash")
+end
+
+PhotonMenu.Tabs.Movement.TeleportForward = function(plr, distance)
+    print("Teleported forward: " .. distance)
+end
+
+PhotonMenu.Tabs.Movement.Glide = function(plr)
+    print(plr.Name .. " glide enabled")
+end
+
+return PhotonMenu
